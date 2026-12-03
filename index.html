@@ -18,7 +18,7 @@
     <section class="toolbar" aria-label="Paper search">
       <div>
         <h2>Available Papers</h2>
-        <p id="paperCount">2 papers available</p>
+        <p id="paperCount">1 papers available</p>
       </div>
       <input type="search" id="search" placeholder="Search papers..." aria-label="Search papers">
     </section>
@@ -31,7 +31,6 @@
   </footer>
 
 <script>
-// THESE ARE YOUR REAL FILES - they must be in your repo with EXACTLY these names
 const papers = [
   {
     title: "Electronics L2 - Question Paper",
@@ -54,8 +53,9 @@ function showPapers(filter="") {
     div.innerHTML = `
       <h3>${p.title}</h3>
       <p><b>Code:</b> ${p.subject} | <b>Session:</b> ${p.session} ${p.year}</p>
-      <a href="${p.qp}" target="_blank" class="primary-button" style="display:inline-block;margin:5px;padding:10px 15px;text-decoration:none">📄 Open Question Paper</a>
-      <a href="${p.memo}" target="_blank" class="primary-button" style="display:inline-block;margin:5px;padding:10px 15px;text-decoration:none">📄 Open Memo</a>
+      <a href="${p.qp}" download="${p.subject}-${p.year}-Question-Paper.pdf" class="primary-button" style="display:block;margin:8px 0;padding:12px;text-decoration:none;text-align:center">⬇️ Download Question Paper</a>
+      <a href="${p.memo}" download="${p.subject}-${p.year}-Memo.pdf" class="primary-button" style="display:block;margin:8px 0;padding:12px;text-decoration:none;text-align:center;background:#28a745">⬇️ Download Memo</a>
+      <a href="${p.qp}" target="_blank" style="display:block;text-align:center;margin-top:8px;color:#666;font-size:14px">👁️ View Question Paper instead</a>
     `;
     box.appendChild(div);
   });
