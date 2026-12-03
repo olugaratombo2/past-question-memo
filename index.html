@@ -4,6 +4,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NCV Past Papers Store</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Buttons exactly like your photo */
+    .btn-blue {
+      display: block;
+      width: 100%;
+      background: #2b3cff;
+      color: white;
+      text-align: center;
+      padding: 16px 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      border: none;
+      box-sizing: border-box;
+    }
+    .btn-darkblue {
+      display: block;
+      width: 100%;
+      background: #3d4a7a;
+      color: white;
+      text-align: center;
+      padding: 16px 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      border: none;
+      box-sizing: border-box;
+    }
+    .btn-blue:active, .btn-darkblue:active { opacity: 0.85; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -53,9 +87,10 @@ function showPapers(filter="") {
     div.innerHTML = `
       <h3>${p.title}</h3>
       <p><b>Code:</b> ${p.subject} | <b>Session:</b> ${p.session} ${p.year}</p>
-      <a href="${p.qp}" download="${p.subject}-${p.year}-Question-Paper.pdf" class="primary-button" style="display:block;margin:8px 0;padding:12px;text-decoration:none;text-align:center">⬇️ Download Question Paper</a>
-      <a href="${p.memo}" download="${p.subject}-${p.year}-Memo.pdf" class="primary-button" style="display:block;margin:8px 0;padding:12px;text-decoration:none;text-align:center;background:#28a745">⬇️ Download Memo</a>
-      <a href="${p.qp}" target="_blank" style="display:block;text-align:center;margin-top:8px;color:#666;font-size:14px">👁️ View Question Paper instead</a>
+      <a href="${p.qp}" target="_blank" class="btn-blue">View Question Paper</a>
+      <a href="${p.qp}" download="${p.subject}-${p.year}-Question-Paper.pdf" class="btn-blue">Download Question Paper</a>
+      <a href="${p.memo}" target="_blank" class="btn-darkblue">View Memorandum</a>
+      <a href="${p.memo}" download="${p.subject}-${p.year}-Memo.pdf" class="btn-darkblue">Download Memorandum</a>
     `;
     box.appendChild(div);
   });
