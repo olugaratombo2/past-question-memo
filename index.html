@@ -5,98 +5,69 @@
   <title>NCV Past Papers Store</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    /* Buttons exactly like your photo */
-    .btn-blue {
-      display: block;
-      width: 100%;
-      background: #2b3cff;
-      color: white;
-      text-align: center;
-      padding: 16px 10px;
-      margin: 10px 0;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 18px;
-      border: none;
-      box-sizing: border-box;
-    }
-    .btn-darkblue {
-      display: block;
-      width: 100%;
-      background: #3d4a7a;
-      color: white;
-      text-align: center;
-      padding: 16px 10px;
-      margin: 10px 0;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 18px;
-      border: none;
-      box-sizing: border-box;
-    }
-    .btn-blue:active, .btn-darkblue:active { opacity: 0.85; }
+    .btn-blue{display:block;width:100%;background:#2b3cff;color:white;text-align:center;padding:16px 10px;margin:10px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px;box-sizing:border-box}
+    .btn-darkblue{display:block;width:100%;background:#3d4a7a;color:white;text-align:center;padding:16px 10px;margin:10px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px;box-sizing:border-box}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .filters select,.filters input{padding:10px;border-radius:8px;border:1px solid #ccc;flex:1}
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div>
-      <p class="eyebrow">Student Resources</p>
-      <h1>NCV Past Papers Store</h1>
-      <p>Exam papers and memorandums from 2010 to 2026.</p>
-    </div>
-  </header>
-
+  <header class="site-header"><div>
+    <p class="eyebrow">Student Resources</p>
+    <h1>NCV Past Papers Store</h1>
+    <p>Exam papers and memorandums from 2010 to 2026.</p>
+  </div></header>
   <main class="container">
-    <section class="toolbar" aria-label="Paper search">
-      <div>
-        <h2>Available Papers</h2>
-        <p id="paperCount">1 papers available</p>
+    <section class="toolbar">
+      <div><h2>Available Papers</h2><p id="paperCount"></p></div>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Search papers...">
+        <select id="filterSession"><option value="">All Sessions</option><option>February</option><option>March</option><option>June</option><option>November</option></select>
+        <select id="filterYear"><option value="">All Years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2016</option><option>2011</option><option>2010</option></select>
       </div>
-      <input type="search" id="search" placeholder="Search papers..." aria-label="Search papers">
     </section>
-
-    <section id="papers" class="papers-grid" aria-live="polite"></section>
+    <section id="papers" class="papers-grid"></section>
   </main>
-
-  <footer>
-    <p>&copy; 2024 NCV Past Papers Store</p>
-  </footer>
-
+  <footer><p>&copy; 2024 NCV Past Papers Store</p></footer>
 <script>
 const papers = [
-  {
-    title: "Electronics L2 - Question Paper",
-    subject: "NC990",
-    session: "November",
-    year: "2019",
-    qp: "qp-2019.pdf",
-    memo: "memo-2019.pdf"
-  }
+  { title: "Electronics L2", subject: "NC990", session: "February", year: "2026", qp: "qp-2026-feb.pdf", memo: "memo-2026-feb.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2025", qp: "qp-2025-nov.pdf", memo: "memo-2025-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "February", year: "2025", qp: "qp-2025-feb.pdf", memo: "memo-2025-feb.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2024", qp: "qp-2024-nov.pdf", memo: "memo-2024-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "February", year: "2024", qp: "qp-2024-feb.pdf", memo: "memo-2024-feb.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2023", qp: "qp-2023-nov.pdf", memo: "memo-2023-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "February", year: "2023", qp: "qp-2023-feb.pdf", memo: "memo-2023-feb.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2022", qp: "qp-2022-nov.pdf", memo: "memo-2022-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2021", qp: "qp-2021-nov.pdf", memo: "memo-2021-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "March", year: "2021", qp: "qp-2021-mar.pdf", memo: "memo-2021-mar.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2020", qp: "qp-2020-nov.pdf", memo: "memo-2020-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2019", qp: "qp-2019.pdf", memo: "memo-2019.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2016", qp: "qp-2016-nov.pdf", memo: "memo-2016-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2011", qp: "qp-2011-nov.pdf", memo: "memo-2011-nov.pdf" },
+  { title: "Electronics L2", subject: "NC990", session: "November", year: "2010", qp: "qp-2010-nov.pdf", memo: "memo-2010-nov.pdf" },
 ];
-
-function showPapers(filter="") {
-  const box = document.getElementById("papers");
-  box.innerHTML = "";
-  const filtered = papers.filter(p => (p.title + p.subject + p.year + p.session).toLowerCase().includes(filter.toLowerCase()));
-  if(filtered.length === 0){ box.innerHTML = "<p class='status'>No papers found.</p>"; return; }
-  filtered.forEach(p => {
-    const div = document.createElement("div");
-    div.className = "paper-card";
-    div.innerHTML = `
-      <h3>${p.title}</h3>
-      <p><b>Code:</b> ${p.subject} | <b>Session:</b> ${p.session} ${p.year}</p>
-      <a href="${p.qp}" target="_blank" class="btn-blue">View Question Paper</a>
-      <a href="${p.qp}" download="${p.subject}-${p.year}-Question-Paper.pdf" class="btn-blue">Download Question Paper</a>
-      <a href="${p.memo}" target="_blank" class="btn-darkblue">View Memorandum</a>
-      <a href="${p.memo}" download="${p.subject}-${p.year}-Memo.pdf" class="btn-darkblue">Download Memorandum</a>
-    `;
+function showPapers(){
+  const search = document.getElementById("search").value.toLowerCase();
+  const sess = document.getElementById("filterSession").value;
+  const yr = document.getElementById("filterYear").value;
+  const box = document.getElementById("papers"); box.innerHTML = "";
+  const filtered = papers.filter(p => (p.title+p.subject+p.year+p.session).toLowerCase().includes(search) && (sess==="" || p.session===sess) && (yr==="" || p.year===yr));
+  document.getElementById("paperCount").textContent = filtered.length + " papers available";
+  if(filtered.length===0){ box.innerHTML="<p>No papers found.</p>"; return; }
+  filtered.forEach(p=>{
+    const div=document.createElement("div"); div.className="paper-card";
+    div.innerHTML=`<h3>${p.title}</h3><p><b>Code:</b> ${p.subject} | <b>Session:</b> ${p.session} ${p.year}</p>
+    <a href="${p.qp}" target="_blank" class="btn-blue">View Question Paper</a>
+    <a href="${p.qp}" download class="btn-blue">Download Question Paper</a>
+    <a href="${p.memo}" target="_blank" class="btn-darkblue">View Memorandum</a>
+    <a href="${p.memo}" download class="btn-darkblue">Download Memorandum</a>`;
     box.appendChild(div);
   });
-  document.getElementById("paperCount").textContent = filtered.length + " papers available";
 }
-document.getElementById("search").addEventListener("input", e => showPapers(e.target.value));
+document.getElementById("search").addEventListener("input", showPapers);
+document.getElementById("filterSession").addEventListener("change", showPapers);
+document.getElementById("filterYear").addEventListener("change", showPapers);
 showPapers();
 </script>
 </body>
