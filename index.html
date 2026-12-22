@@ -1,37 +1,24 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9048918258331344"
+     crossorigin="anonymous"></script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NCV Past Papers Store</title>
+  <link rel="stylesheet" href="styles.css">
   <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
-    .site-header{background:#1a237e;color:white;padding:20px 16px}
-    .site-header h1{font-size:24px;margin:5px 0}
-    .site-header p{font-size:14px;opacity:.9}
-    .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1px}
-    .container{padding:14px;max-width:1100px;margin:auto}
-    .toolbar h2{font-size:20px}
-    #paperCount{font-size:13px;color:#555;margin:4px 0 10px}
-    .filters{display:flex;gap:8px;flex-wrap:wrap}
-    .filters input,.filters select{padding:12px;border-radius:8px;border:1px solid #ccc;flex:1;min-width:140px;font-size:15px;background:white}
-    .papers-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
-    @media(min-width:700px){.papers-grid{grid-template-columns:1fr 1fr 1fr}}
-    .paper-card{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-    .paper-card h3{font-size:18px;margin-bottom:6px}
-    .paper-card p{font-size:13px;color:#555;margin-bottom:12px}
-    .btn-blue{display:block;width:100%;background:#2b3cff;color:white;text-align:center;padding:14px 10px;margin:8px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px}
-    .btn-darkblue{display:block;width:100%;background:#3d4a7a;color:white;text-align:center;padding:14px 10px;margin:8px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px}
-    footer{text-align:center;padding:20px;font-size:13px;color:#777}
+    .btn-blue{display:block;width:100%;background:#2b3cff;color:white;text-align:center;padding:16px 10px;margin:10px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px;box-sizing:border-box}
+    .btn-darkblue{display:block;width:100%;background:#3d4a7a;color:white;text-align:center;padding:16px 10px;margin:10px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px;box-sizing:border-box}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .filters select,.filters input{padding:10px;border-radius:8px;border:1px solid #ccc;flex:1}
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header"><div>
     <p class="eyebrow">Student Resources</p>
     <h1>NCV Past Papers Store</h1>
     <p>Exam papers and memorandums from 2010 to 2026.</p>
-  </header>
+  </div></header>
   <main class="container">
     <section class="toolbar">
       <div><h2>Available Papers</h2><p id="paperCount"></p></div>
@@ -73,10 +60,10 @@ function showPapers(){
   filtered.forEach(p=>{
     const div=document.createElement("div"); div.className="paper-card";
     div.innerHTML=`<h3>${p.title}</h3><p><b>Code:</b> ${p.subject} | <b>Session:</b> ${p.session} ${p.year}</p>
-    <a href="${p.qp}" target="_blank" rel="noopener" class="btn-blue">View Question Paper</a>
-    <a href="${p.qp}" target="_blank" rel="noopener" class="btn-blue">Download Question Paper</a>
-    <a href="${p.memo}" target="_blank" rel="noopener" class="btn-darkblue">View Memorandum</a>
-    <a href="${p.memo}" target="_blank" rel="noopener" class="btn-darkblue">Download Memorandum</a>`;
+    <a href="${p.qp}" target="_blank" class="btn-blue">View Question Paper</a>
+    <a href="${p.qp}" download class="btn-blue">Download Question Paper</a>
+    <a href="${p.memo}" target="_blank" class="btn-darkblue">View Memorandum</a>
+    <a href="${p.memo}" download class="btn-darkblue">Download Memorandum</a>`;
     box.appendChild(div);
   });
 }
